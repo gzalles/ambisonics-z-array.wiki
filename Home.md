@@ -1,11 +1,7 @@
-# Welcome to the MEMS_FOA_Mic wiki!
-
-# MEMS FOA Mic
-
-[CAD Files](../cad)
+# Welcome to the MEMS Z Array wiki!
 
 ## About
-This is a first order ambisonic microphone that uses MEMS {analog} capsules (ICS-40720). This repository contains instructions to make your own system as well as code to help you process your recordings, encode the data, and will in the future contain a more sophisticated version of this project which allows for USB connectivity. The repo also has 3D models which you can print.
+For now, this is just a first order ambisonic microphone that uses MEMS {analog} capsules (ICS-40720). This repository contains instructions to make your own system as well as code to help you process your recordings, encode the data, and will in the future contain a more sophisticated version of this project which allows for USB connectivity. The repo also has 3D models which you can print.
 
 ## Why
 
@@ -166,7 +162,11 @@ https://github.com/greekgoddj/ambisonic-lib
 
 <p align="center">
   <img width="60%" height="60%" src="img/3mics.JPG">
-  <figcaption>The three mics used for our experiment. Weirdly enough all three mics were printed with different 3D printers. The SLS printer was by far the best but it set us back $20 😢 </figcaption>
+  <figcaption>
+
+  The three mics used for our experiment. Weirdly enough all three mics were printed with different 3D printers. The SLS printer was by far the best but it set us back $20 😢
+  
+  </figcaption>
 </p>
 
 
