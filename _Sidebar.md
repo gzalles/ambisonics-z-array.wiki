@@ -1,5 +1,5 @@
 Sidebar shows all active pages. Some additional uncompleted pages can also be accessed via the dropdown menu above.
 
-1. [home](Home)
-2. [foa-mic](FOA Mic)
-3. [2oa-mic](2OA Mic)
+1. [Home](Home)
+2. [FOA Mic](foa-mic)
+3. [2OA Mic](2oa-micc)
