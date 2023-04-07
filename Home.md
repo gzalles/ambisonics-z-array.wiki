@@ -1,43 +1,59 @@
 # Welcome to the MEMS Z Array wiki!
 
 ## About
-For now, this is just a first order ambisonic microphone that uses MEMS {analog} capsules (ICS-40720). This repository contains instructions to make your own system as well as code to help you process your recordings, encode the data, and will in the future contain a more sophisticated version of this project which allows for USB connectivity. The repo also has 3D models which you can print.
+This is a repository containing the documentation, code, CAD models, PCBs and other configuration files for the z-array family of ambisonic microphones. The repo contains Octave GNU code which one can use to calibrate ambisonic microphones, various CAD models for multiple microphone prototypes, filters corresponding to previously measured systems and instructions on how to build your own arrays. The goal of this project is to democratize ambisonic recording by creating an open-source design using MEMS capsules, which can easily be reproduced at a relatively low price point.
 
 ## Why
 
-Ambisonic hardware is extremely expensive and hard to come by. MEMS capsules are cool because they have great part-to-part consistency making calibration perhaps *less important*.
+Ambisonic hardware is extremely expensive and hard to come by. MEMS capsules are cool because they have great part-to-part consistency making individual array calibration less necessary. Over the years MEMS capsule's SNR and frequency response have improved drastically. With a little bit of processing before encoding we can get a decent ambisonic recording that's made from parts costing around $200.
 
-Over the years MEMS capsule's SNR and frequency response have improved drastically. With a little bit of processing before encoding we can get a decent ambisonic recording that's made from parts costing around $50.
+The size of these capsules also make it possible to theoretically achieve distortion free pressure gradients well above 20kHz because of their diminutive form factor. Their low-end frequency response is reliable above 75Hz. These capsules also suffer from resonances above 10kHz but these can be mitigated with an FIR filter. The SNR of one ICS-40720 (for example) is 70dB. Newer designs, like the ICS-40730 have 74dB SNR.
 
-The size of these capsules also make it possible to theoretically achieve distortion free pressure gradients well above 20kHz.
-
-Their low-end frequency response only falls flat (being intentionally snarky) below 75Hz. They also experience resonance above 10kHz but both of these can be mitigated with an FIR filter. The SNR of one ICS-40720 is 70dB. I don't have PCB design experience (my friend Charlie Mydlarz from NYU made these) but you can make the PCB for the ICS-40730 those have 74dB SNR.
-
-The response is omni (on both of these) but the plots I've gathered show the model induces cardioid-like responses at various frequencies. These new designs are better than the old ones (different repo [NYU]) since the back is closed. Preliminary listening tests also show that the systems "work" which was not surprising considering our past experience.
+The response of these MEMS mics is generally omni, but the enclosure induces a direction response, making them suitable for ambisonic recording.
 
 ## What
 
-1. CAD models (to make enclosure)
+1. CAD models (to make enclosures)
 2. Gerber files (to make PCBs)
-3. Matlab functions (processing and plotting)
-4. Instructions/suggestions (to build)
+3. Matlab/Octave GNU functions (processing and plotting)
+4. Instructions/suggestions (to build and measure)
 
 ## Before you move forward
 
-The most expensive thing in this build is the 4-channel interface for recording. If you don't have one or you don't intend on buying one then there is no need to read on. The one we bought is $150 new, perhaps you can find one used for slightly cheaper. Our next design will try to use USB direct to the computer so the cost should be substantially lower.
-
-The other items on this list are not very expensive but without some items the process becomes much more difficult (we believe). The one key item is the reflow oven to mount the capsules. So far we have gotten lucky with finding a professional reflow oven but if you can't you might want to try looking on youtube for tips to surface mount parts without a reflow oven.
-
-Besides this you should be willing to invest a little bit of money on certain items that you might not already have laying around. We have managed to get the cost down quite a bit but there is still a long way to go.
+These designs are centered around the MiniDSP MCH Streamer which costs ~$100. Besides this you will need to have access to a 3D printer (or online service) and have soldering supplies. Recording and processing higher order ambisonics also requires a fairly powerful computer. We are using the Reaper DAW for most of our recording and playback. The other components needed for each build depend on the number of capsules. The miniDSP boards are compatible with Linux, MacOS and Windows. Reaper is also compatible with all three Operating Systems.
 
 ## Materials
 
-Each item on this list has a link to suggested site for purchasing the thing.
+1. [30 gauge AWG wire](https://www.ebay.com/itm/202691806753?epid=5032149581&hash=item2f315f8621%3Ag%3AmHEAAOSwuTdc7N9n&amdata=enc%3AAQAHAAAA4L8P%2BJDFMb85GyIO6a2aknRnWeBSf5qh6SgMafuil9utoRaFqBOYFJGRmhzATN0FYTLd6RyNcKVO3ywrO9ohbsWSilfaeURuIcJcG2KfW4ImX%2F%2Bq7hF1%2BdV%2BVHC%2FDbF9a76lyD63sePKJga5lXD76FPESskAd3VOw9BLYHs0Mqub87Y7BFifrgobVRy3FneqgWpRrpXZXVVoX0M8f5k7T0q%2Ffm5ugSCGQWx23OP1nu%2FpKQ8xPkjbb8xTCTlnd8yNoo0xYgIkAgBrQjPTur6n%2FRv%2BQ5KR1TCmmN23XeWJoExO%7Ctkp%3ABFBM0rvRw-th&LH_BIN=1)
+  * Used to connect multiple PCBs with mounted MEMS to perf board.
+  * Having a color scheme helps a lot.
+2. [Perf board](https://www.ebay.com/itm/155168559244?hash=item2420c4508c%3Ag%3A6JcAAOSw7WJjJyFC&amdata=enc%3AAQAHAAAAwGKulF2WQMXYhb8hrC5AD%2BQ9T0XaKZK7hFF9BdQcXP3kdobcgre3V1mCZ3Q0svgXae%2Ba1YW%2F%2FI2HceQOfvhFSlLfcLvn60v4MIHe3gZ%2FZ7IfG4MDP9yo2G%2FVa0ryZfo1fjZrVYUy%2B%2FvBeV1tBXtVKM2eMF1Y3y%2FXkdn6XNTAqd%2FfCfoSNT6EkQODEmSabrABlYpjc8g8wvzTsIiPoiZ3jyMqd87qW3P9uKM0ez9nOEveptFC0IHsymDJ7C3YaNUm9w%3D%3D%7Ctkp%3ABk9SR7C9_8PrYQ&LH_BIN=1)
+  * Used to connect MEMS boards to the MCH board.
+  * Used solid core 30AWG wire to create common grund, voltage, and clock lines.
+  * Depending on the array type the data signals will have 2 channels per pin, or 8.
+  * Depending on the array type we will have one or more clocks.
+3. [M2 8mm Hex Screw](https://www.ebay.com/itm/183384950118?hash=item2ab2984566:g:9hsAAOSwTphd55bV&amdata=enc%3AAQAHAAAA4MA1kUcmew3E7fJlow3tnJyc5z9qs639XYrd1ObjFhFMWczWO4qr3CCDG0CZcqkoG8xGSQOJKn4f7b1MURFzJ85Q77QBgvSNddMVFGX5um64qTZzei3YhHVCIts3APNc5E6u0FTkLSCHKtlyKw7CXOAEzisWlU6HZwcTe0RhDohD6n%2Fzk%2Bkv0JrT0M01HgqIsllGu4c%2BBtMgqFv8HkN6Otwmm%2FMF7ejS6ePcwMtg89GQfCayRWsIqBoHCjznwnHsrc5dajX6vGmqz7GzA9e5T2Dcrv97P6myC6s4P%2B5qdVDx%7Ctkp%3ABFBMutKpxOth)
+  * To screw the board to the CAD models.
+4. [M2 Self Tap Screws](https://www.ebay.com/itm/185476637916?hash=item2b2f44e4dc:g:cckAAOSwLS5bM7S~&amdata=enc%3AAQAHAAAA4Lf3AtmNBDl8r9raeStBiBwMTw2WgIqqvXJ5YiYkRu5I9J4WlT4OrVbydumqYmUEWXKxjJ7%2FtqPYdBh9PRSGGHNz2wmI9WMsGBHJ60eft8vUhKhpimEkMFGrcnNdLn2lLJFpSJjAi%2B2lHEZ1PTsYXFyKzFVNPrrhSCnajqNX9boPZYd%2FisMlZ0RBs%2FpsR%2FTjvh7ZVbNUKdyMWwhUAkp%2FzpGXim6yOTLkVKORkTnvPg6yBlKlHlQLKAjmHavWLfAciWeUV1Y76dyEfBVeMjh7bthv0q0uBj54lI42vhr0Gv%2FK%7Ctkp%3ABFBM7KG9xOth)
+  * I use 3mm length and 5mm length for different arrays. These are used to screw the MEMS PCBs to the CAD models.
+5. [UMIK](https://www.minidsp.com/products/acoustic-measurement/umik-1)
+  * We can use a calibrated microphone and REW to measure the effects of the speaker on our measurement system.
+6. [NEMA23](https://openbuildspartstore.com/nema-23-stepper-motor/) the stepper motor we are using for our measurement system.
+  * Also relies on Arduino UNO and the Adafruit Motor Shield
+  * [Link to shield](https://learn.adafruit.com/adafruit-motor-shield-v2-for-arduino)
 
-1. [30 gauge AWG wire](https://www.amazon.com/StrivedayTM-Flexible-Silicone-electronic-electrics/dp/B01KQ2JNLI/ref=sr_1_1_sspa?keywords=30+awg&qid=1556571822&s=gateway&sr=8-1-spons&psc=1)
-  * Used to connect multiple PCBs with mounted MEMS to BoB (Breakout Board) via pin housing. BoB used to supply 3V to MEMS in lieu of complicated step-down circuit relying on phantom power (48V).
-  * I used individual braided wires but you can also try with multicore cables and single strand, it's all a matter of preference. The flexibility of the cables is important however.
-    * Note: The insulation in the recommended product is a bit too thick for my taste but it works.
+## Links
+* [Shapeways](https://www.shapeways.com/) for 3D printing.
+* [Prusa](https://www.prusa3d.com/category/original-prusa-mini/) buy your own 3D printer.
+* [Reaper](https://www.reaper.fm/) best DAW for ambisonics.
+* [IEM Plug-in Suite](https://plugins.iem.at/) best ambisonic plug-ins for artists.
+* [OSH Park](https://oshpark.com/) favorite PCB manufacturer in USA. They also make stencils. For the MEMS PCBs we usually get the 0.8mm thickness.
+* [Sparta Plug-ins](http://research.spa.aalto.fi/projects/sparta_vsts/plugins.html) bests VSTs for advanced users.
+* [Ambix Plug-ins](http://www.matthiaskronlachner.com/?p=2015) a good (albeit old) VST toolkit. Slightly outdated, might not work on M2 chips.
+* [Adafruit](https://www.adafruit.com/) easy to use parts for beginner-level builders. Use Digikey for other specific components.
+* [HOAST](https://hoast.iem.at/) a JS library for sharing ambisonic audio/video online (open-source).
+
+<!--
 2. [Four pin housing/connectors](https://www.amazon.com/OCR-Connector-Housing-Assortment-640Pcs-Set/dp/B071JLCFT6/ref=sr_1_1_sspa?keywords=housing+connectors&qid=1556571909&s=gateway&sr=8-1-spons&psc=1)
   * Used to connect each microphone to BoB. This way only one BoB is needed for all three mics. The mics can be connected and disconnected. If the BoB breaks a new one can easily be made. Make sure the size you buy fits your PCB. We use 2.54mm ones.
 3. [Right angle mini XLR connectors](https://www.mouser.com/ProductDetail/Switchcraft/TRAPC3MX?qs=sGAEpiMZZMv0W4pxf2HiV8A0R3F5127qpI46s22ojyQ%3D) {not same I used but should work}
@@ -61,6 +77,7 @@ Each item on this list has a link to suggested site for purchasing the thing.
 7. [A four channel audio interface](https://www.sweetwater.com/store/detail/UMC404HD--behringer-u-phoria-umc404hd-usb-audio-interface)
   * I bought a Behringer U-Phoria UMC404HD for $150. The only problem is that the knobs for the gain are analog, if you can get a cheap one with digital gain control that'd be better.
   * Make sure to never turn on phantom power, I am not sure what happens but I don't want to find out.
+
 8. [The PCB files we are using](https://github.com/gzalles/MEMS_FOA_Mic/tree/master/pcb) + [online service to produce them](https://jlcpcb.com/) (these are very small I doubt a DIY mill can do it).
   * Download them from this repo and send them to your service of choice. There are services that do the assembly for you but those can be very expensive. Part of the fun is mounting these but if you can't I might be able to send you some. Ask me to put my product on Tindie so you can buy these. It should only be like $5...
   * We recommend [this service](https://jlcpcb.com/quote), they will send you the boards but you'll still likely want to assemble yourself.
@@ -94,9 +111,22 @@ Each item on this list has a link to suggested site for purchasing the thing.
   * I also have a repo with a naive encoder as a MATLAB GUI.
 18. [0.1uF surface mounted capacitors](https://www.digikey.com/product-detail/en/kemet/C0805C104K5RACTU/399-1170-1-ND/411445) {pretty sure these are the ones}
   * I am pretty sure they are diaelectric so it does not matter which direction you mount them in.
+-->
 
 ## Instructions
 
+The instructions for building each array are found in individual documents (e.g., pages) in this wiki. The general process is:
+
+1. Get the 3D printed parts.
+2. Get the MEMS PCBs (you might need to surface mount yourself).
+3. Solder necessary wires to MEMS boards and label as you go. We recommend using a color scheme if possible.
+4. Prep the perf board which will connect the MCH board to the MEMS capsules.
+5. Label the wires from the MCH and solder the wires to the perf board. Solder the MEMS sensors to the perf board as well.
+6. Screw all the components to the 3D printed parts (e.g., MEMS, MCH and perf board).
+7. Download the JSON microphone encoder preset and use IEM MatrixMultiplier VST in Reaper to encode.
+8. Optionally, also download the calibration filters and config files for the mcfx convolution VST by Kronlachner.
+
+<!--
 * Use paste to solder MEMS capsule and capacitor in the reflow oven. Use the spec sheet to get the right heat curve, ensuring that no components are damaged. This is by far the hardest part of the process so do it first. It takes patience and perseverance. If you get a stencil it should be easier. I will try to upload a stencil but it should not be hard to get/make one though. Use the gerber files. If you are SMDing indoors try using leadless paste, it will take longer but it will be safer. Make sure you check the heat points of both the paste and components. Some people use a toothpick for the paste application. I think it is a good suggestion.
 
 <p align="center">
@@ -129,45 +159,58 @@ Each item on this list has a link to suggested site for purchasing the thing.
 * Record ambisonics A-format signals.
 
 For even more information, [check out our research](https://pdfs.semanticscholar.org/2975/2fc2fa93e4b208502d6ea4fc1a83461f4cd9.pdf)!
+-->
+
+## Measuring
+
+Currently our measurement system relies on ScanIR by Boren, Roginska, Vanesse and Genovese at NYU. We use an Arduino to communicate between MATLAB and the stepper motor. We are working on providing the details of this measurement system so that other may build it themselves but not all the parts are yet available to the public. Here is the general outline of the measuring process:
+
+1. Find the optimal position and location for measurements (e.g., center of a large room, with no reflections and no noise.)
+2. Get the IR of the room and speaker using the UMIK with REW making sure to apply the calibration filter for the mic.
+3. Place your array in same location and capture 200 IRs using yaw = 0 (e.g., horizontal harmonics).
+4. If your array has vertical information measure using yaw = 90. The center of the array should be on-axis with the rotation center of the stepper.
+5. If the array is of third order we will also need yaw = 45 to sample harmonics O and N, these harmonics have nulls at yaw = 0 and yaw = 90.
+
+The system relies on 3 mic booms to position the array in these various configurations and a custom part to attach the boom to the stepper. The custom MATLAB ScanIR version allows us to connect the Arduino to MATLAB and gives us 30 seconds to exit the room before measurements begin. Using 10 second long ESS it takes about an hour to acquire each set of measurements, this includes the wait time for saving files and for the array to stabilize after each step.
+
+Image showing measurement system below.
+
+<p align="center">
+  <img width="60%" height="60%" src="img/yaw-90.jpg">
+</p>
 
 ## Code
 
-Syntax highlighting
+Our Octave GNU functions take the ScanIR data and create A-format (AF) and B-format (BF) calibration filters. The code also provides a way to create and export encoding matrices. The AF calibration filters currently are based on the Diffuse Field Response (DFR) of the array (Middlicott 2019) while the BF calibration filters are based on the response of the SH peaks (Lopez-Lezcano 2018). We are experimenting with other methods to see if we can achieve better results (e.g., on-axis for AF and DFR for BF). The resulting filters are applied via the mcfx convolution plug-in by Kronlachner. Associated configuration files are provided. Small .wav files corresponding to these filters are also provided in this repo. Each page also has a binaural audio sample of the microphone array for reference.
 
-``` MATLAB
-a2b_encode(FLU, FRD, BLD, BRU, out.wav)
-```
+TODO: create and share Reaper sessions for each array.
 
-There is some code on the way...
-
-## Links
-
-https://sites.google.com/nyu.edu/open-source-vr-mic-nyu/home
-
+## Resources
 http://www.creativefieldrecording.com/2017/03/01/explorers-of-ambisonics-introduction/
-
 https://wiki.xiph.org/Ambisonics
-
 https://cm-gitlab.stanford.edu/ambisonics/SpHEAR/
-
 https://en.wikipedia.org/wiki/List_of_Ambisonic_software
-
 https://github.com/greekgoddj/ambisonic-lib
 
-## Notes
+## 3D Printing
 
-* The quality of the 3D printer will be of importance. At one point one of our enclosures broke so we had to replace it. The SLS print is far better quality. In the future design we will want to consider this. We need to make the neck of the microphone thicker. To replace the enclosure I used some heat shrink tubes. The small one is the one that broke. Our measurements were taken before it broke but the capsules are the same which I am ok with.
+The quality of the 3D printer will be of importance. SLS printers are far better quality but more expensive. FDM printers have gotten much better in the last 5 years and for many of these designs, these are satisfactory. Generally speaking, the smaller the array the better the 3D print required. For high spatial aliasing frequency we want a dense and small array, however, there is a trade-off with the accuracy of SH sampling at lower frequencies. Some of these arrays are intended to be used with camera systems which explains their geometry, size and overall design.
 
-## More images
+## Other Resources
+
+* EasyEDA: for PCB editing, free and online.
+* TinkerCAD: for 3D modeling, free and online.
+
+<!-- ## More images
 
 <p align="center">
   <img width="60%" height="60%" src="img/3mics.JPG">
   <figcaption>
 
   The three mics used for our experiment. Weirdly enough all three mics were printed with different 3D printers. The SLS printer was by far the best but it set us back $20 😢
-  
+
   </figcaption>
-</p>
+</p> -->
 
 
 <!--
