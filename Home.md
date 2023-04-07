@@ -18,7 +18,6 @@ The response of these MEMS mics is generally omni, but the enclosure induces a d
 3. Matlab/Octave GNU functions (processing and plotting)
 4. Instructions/suggestions (to build and measure)
 
-## Before you move forward
 
 These designs are centered around the MiniDSP MCH Streamer which costs ~$100. Besides this you will need to have access to a 3D printer (or online service) and have soldering supplies. Recording and processing higher order ambisonics also requires a fairly powerful computer. We are using the Reaper DAW for most of our recording and playback. The other components needed for each build depend on the number of capsules. The miniDSP boards are compatible with Linux, MacOS and Windows. Reaper is also compatible with all three Operating Systems.
 
