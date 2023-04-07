@@ -56,7 +56,7 @@ Since this array has vertical and horizontal harmonics it was measured using 3 p
 * https://www.shapeways.com/
 * http://www.matthiaskronlachner.com/?p=1910
 * https://plugins.iem.at/
-* https://en.wikipedia.org/wiki/I%C2%B2S
+* https://en.wikipedia.org/wiki/Pulse-density_modulation
 * https://www.reaper.fm/
 * https://www.dolby.com/about/support/guide/speaker-setup-guides/
 
@@ -64,7 +64,7 @@ Since this array has vertical and horizontal harmonics it was measured using 3 p
 A plot of the N harmonic (ACN15) of the array at 2k, 3k and 4k, showing the validity of the design.
 
 <p align="center">
-  <img width="60%" height="60%" src="img/16ch-mch-ada-n.jpg">
+  <img width="60%" height="60%" src="img/16ch-mch-ada-n.gif">
 </p>
 
 ## TODO
