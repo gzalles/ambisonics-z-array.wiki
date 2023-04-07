@@ -185,11 +185,11 @@ Our Octave GNU functions take the ScanIR data and create A-format (AF) and B-for
 TODO: create and share Reaper sessions for each array.
 
 ## Resources
-http://www.creativefieldrecording.com/2017/03/01/explorers-of-ambisonics-introduction/
-https://wiki.xiph.org/Ambisonics
-https://cm-gitlab.stanford.edu/ambisonics/SpHEAR/
-https://en.wikipedia.org/wiki/List_of_Ambisonic_software
-https://github.com/greekgoddj/ambisonic-lib
+* http://www.creativefieldrecording.com/2017/03/01/explorers-of-ambisonics-introduction/
+* https://wiki.xiph.org/Ambisonics
+* https://cm-gitlab.stanford.edu/ambisonics/SpHEAR/
+* https://en.wikipedia.org/wiki/List_of_Ambisonic_software
+* https://github.com/greekgoddj/ambisonic-lib
 
 ## 3D Printing
 
