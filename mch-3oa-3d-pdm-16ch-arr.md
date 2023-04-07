@@ -64,7 +64,7 @@ Since this array has vertical and horizontal harmonics it was measured using 3 p
 A plot of the N harmonic (ACN15) of the array at 2k, 3k and 4k, showing the validity of the design.
 
 <p align="center">
-  <img width="60%" height="60%" src="img/16ch-mch-ada-N.jpg">
+  <img width="60%" height="60%" src="img/16ch-mch-ada-n.jpg">
 </p>
 
 ## TODO
