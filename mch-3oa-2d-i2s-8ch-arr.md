@@ -69,6 +69,3 @@ https://user-images.githubusercontent.com/11324880/230728978-b8405a04-c737-47d7-
 
 ## TODO
 * Perhaps the Aalto plug-in for convolution would be better, more stable, more support.
-
-## Contact
-Gabriel Zalles Ballivian - gzalles at ucsd dot edu
