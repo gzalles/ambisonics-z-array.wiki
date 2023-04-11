@@ -63,10 +63,9 @@ A plot of the P harmonic (ACN16) of the array at 2k, 3k and 4k, showing the vali
 </p>
 
 ## Audio Example (Binaural)
-TODO: Add from Github.
+Using our custom AF and BF filters and custom encoding matrix. 
+
+https://user-images.githubusercontent.com/11324880/230728978-b8405a04-c737-47d7-8649-04944d71cdfe.mov
 
 ## TODO
 * Perhaps the Aalto plug-in for convolution would be better, more stable, more support.
-
-## Contact
-Gabriel Zalles Ballivian - gzalles at ucsd dot edu
