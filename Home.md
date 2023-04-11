@@ -172,24 +172,17 @@ Currently our measurement system relies on ScanIR by Boren, Roginska, Vanesse an
 
 The system relies on 3 mic booms to position the array in these various configurations and a custom part to attach the boom to the stepper. The custom MATLAB ScanIR version allows us to connect the Arduino to MATLAB and gives us 30 seconds to exit the room before measurements begin. Using 10 second long ESS it takes about an hour to acquire each set of measurements, this includes the wait time for saving files and for the array to stabilize after each step.
 
-Image showing measurement system below.
+<!-- Image showing measurement system below.
 
 <p align="center">
   <img width="60%" height="60%" src="img/yaw-90.jpg">
-</p>
+</p> -->
 
 ## Code
 
 Our Octave GNU functions take the ScanIR data and create A-format (AF) and B-format (BF) calibration filters. The code also provides a way to create and export encoding matrices. The AF calibration filters currently are based on the Diffuse Field Response (DFR) of the array (Middlicott 2019) while the BF calibration filters are based on the response of the SH peaks (Lopez-Lezcano 2018). We are experimenting with other methods to see if we can achieve better results (e.g., on-axis for AF and DFR for BF). The resulting filters are applied via the mcfx convolution plug-in by Kronlachner. Associated configuration files are provided. Small .wav files corresponding to these filters are also provided in this repo. Each page also has a binaural audio sample of the microphone array for reference.
 
 TODO: create and share Reaper sessions for each array.
-
-## Resources
-* http://www.creativefieldrecording.com/2017/03/01/explorers-of-ambisonics-introduction/
-* https://wiki.xiph.org/Ambisonics
-* https://cm-gitlab.stanford.edu/ambisonics/SpHEAR/
-* https://en.wikipedia.org/wiki/List_of_Ambisonic_software
-* https://github.com/greekgoddj/ambisonic-lib
 
 ## 3D Printing
 
