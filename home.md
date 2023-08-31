@@ -17,9 +17,9 @@ The response of these MEMS mics is generally omni, but the enclosure induces a d
 2. Gerber files (to make PCBs)
 3. Matlab/Octave GNU functions (processing and plotting)
 4. Instructions/suggestions (to build and measure)
+5. Reaper templates
 
-
-These designs are centered around the MiniDSP MCH Streamer which costs ~$100. Besides this you will need to have access to a 3D printer (or online service) and have soldering supplies. Recording and processing higher order ambisonics also requires a fairly powerful computer. We are using the Reaper DAW for most of our recording and playback. The other components needed for each build depend on the number of capsules. The miniDSP boards are compatible with Linux, MacOS and Windows. Reaper is also compatible with all three Operating Systems.
+These designs are centered around the MiniDSP MCH Streamer which costs ~$100. Besides this, you will need to have access to a 3D printer (or online service) and have soldering supplies. Recording and processing higher-order ambisonics also requires a fairly powerful computer. We are using the Reaper DAW for most of our recording and playback. The other components needed for each build depend on the number of capsules. The miniDSP boards are compatible with Linux, MacOS, and Windows. Reaper is also compatible with all three Operating Systems.
 
 ## Materials
 
@@ -44,12 +44,12 @@ These designs are centered around the MiniDSP MCH Streamer which costs ~$100. Be
 ## Links
 * [Shapeways](https://www.shapeways.com/) for 3D printing.
 * [Prusa](https://www.prusa3d.com/category/original-prusa-mini/) buy your own 3D printer.
-* [Reaper](https://www.reaper.fm/) best DAW for ambisonics.
+* [Reaper](https://www.reaper.fm/) best DAW for ambisonics ("free"). 
 * [IEM Plug-in Suite](https://plugins.iem.at/) best ambisonic plug-ins for artists.
-* [OSH Park](https://oshpark.com/) favorite PCB manufacturer in USA. They also make stencils. For the MEMS PCBs we usually get the 0.8mm thickness.
+* [OSH Park](https://oshpark.com/) favorite PCB manufacturer in USA. They also make stencils. For the MEMS PCBs, we usually get the 0.8mm thickness.
 * [Sparta Plug-ins](http://research.spa.aalto.fi/projects/sparta_vsts/plugins.html) bests VSTs for advanced users.
-* [Ambix Plug-ins](http://www.matthiaskronlachner.com/?p=2015) a good (albeit old) VST toolkit. Slightly outdated, might not work on M2 chips.
-* [Adafruit](https://www.adafruit.com/) easy to use parts for beginner-level builders. Use Digikey for other specific components.
+* [Ambix Plug-ins](http://www.matthiaskronlachner.com/?p=2015) is a good (albeit old) VST toolkit. Slightly outdated, and might not work on M2 chips.
+* [Adafruit](https://www.adafruit.com/) easy-to-use parts for beginner-level builders. Use Digikey for other specific components.
 * [HOAST](https://hoast.iem.at/) a JS library for sharing ambisonic audio/video online (open-source).
 
 <!--
@@ -121,7 +121,7 @@ The instructions for building each array are found in individual documents (e.g.
 3. Solder necessary wires to MEMS boards and label as you go. We recommend using a color scheme if possible.
 4. Prep the perf board which will connect the MCH board to the MEMS capsules.
 5. Label the wires from the MCH and solder the wires to the perf board. Solder the MEMS sensors to the perf board as well.
-6. Screw all the components to the 3D printed parts (e.g., MEMS, MCH and perf board).
+6. Screw all the components to the 3D printed parts (e.g., MEMS, MCH, and perf board).
 7. Download the JSON microphone encoder preset and use IEM MatrixMultiplier VST in Reaper to encode.
 8. Optionally, also download the calibration filters and config files for the mcfx convolution VST by Kronlachner.
 
@@ -132,7 +132,7 @@ The instructions for building each array are found in individual documents (e.g.
   <img width="60%" height="60%" src="img/memsPCB_paste.jpg">
 </p>
 
-* Check that the capsules are working by connecting them to a an oscilloscope and voltage generator. If you don't have either of these plug them into the battery and to a soundcard. You don't want to solder cables until you have confirmed your capsules are working. It is a waste of time. I have gotten lucky finding oscilloscopes. You can buy some cheap oscilloscope kits online. Then connect ground to ground and signal to the other probe. We have consistently found a problem with the + signal in our boards so the MEMS is working in single-ended mode.
+* Check that the capsules are working by connecting them to an oscilloscope and voltage generator. If you don't have either of these plug them into the battery and to a soundcard. You don't want to solder cables until you have confirmed your capsules are working. It is a waste of time. I have gotten lucky finding oscilloscopes. You can buy some cheap oscilloscope kits online. Then connect ground to ground and signal to the other probe. We have consistently found a problem with the + signal in our boards so the MEMS is working in single-ended mode.
 
 * Solder wires to the PCBs. We recommend having a consistent color code to make things easier. Also, the sound is going to be coming in from the "sound hole" opposite the capsule, so make sure your cables are pointed away. Whatever colors you have just be consistent and keep track of what color you are using for what purpose. You might prefer to feed the cables through the enclosure first. It is up to you to decide what's easiest. Step four has more details...
 
@@ -162,15 +162,15 @@ For even more information, [check out our research](https://pdfs.semanticscholar
 
 ## Measuring
 
-Currently our measurement system relies on ScanIR by Boren, Roginska, Vanesse and Genovese at NYU. We use an Arduino to communicate between MATLAB and the stepper motor. We are working on providing the details of this measurement system so that other may build it themselves but not all the parts are yet available to the public. Here is the general outline of the measuring process:
+Currently, our measurement system relies on ScanIR by Boren, Roginska, Vanesse, and Genovese at NYU. We use an Arduino to communicate between MATLAB and the stepper motor. We are working on providing the details of this measurement system so that others may build it themselves but not all the parts are yet available to the public. Here is the general outline of the measuring process:
 
 1. Find the optimal position and location for measurements (e.g., center of a large room, with no reflections and no noise.)
 2. Get the IR of the room and speaker using the UMIK with REW making sure to apply the calibration filter for the mic.
-3. Place your array in same location and capture 200 IRs using yaw = 0 (e.g., horizontal harmonics).
+3. Place your array in the same location and capture 200 IRs using yaw = 0 (e.g., horizontal harmonics).
 4. If your array has vertical information measure using yaw = 90. The center of the array should be on-axis with the rotation center of the stepper.
 5. If the array is of third order we will also need yaw = 45 to sample harmonics O and N, these harmonics have nulls at yaw = 0 and yaw = 90.
 
-The system relies on 3 mic booms to position the array in these various configurations and a custom part to attach the boom to the stepper. The custom MATLAB ScanIR version allows us to connect the Arduino to MATLAB and gives us 30 seconds to exit the room before measurements begin. Using 10 second long ESS it takes about an hour to acquire each set of measurements, this includes the wait time for saving files and for the array to stabilize after each step.
+The system relies on 3 mic booms to position the array in these various configurations and a custom part to attach the boom to the stepper. The custom MATLAB ScanIR version allows us to connect the Arduino to MATLAB and gives us 30 seconds to exit the room before measurements begin. Using 10 second-long ESS it takes about an hour to acquire each set of measurements, this includes the wait time for saving files and for the array to stabilize after each step.
 
 <!-- Image showing measurement system below.
 
@@ -182,11 +182,11 @@ The system relies on 3 mic booms to position the array in these various configur
 
 Our Octave GNU functions take the ScanIR data and create A-format (AF) and B-format (BF) calibration filters. The code also provides a way to create and export encoding matrices. The AF calibration filters currently are based on the Diffuse Field Response (DFR) of the array (Middlicott 2019) while the BF calibration filters are based on the response of the SH peaks (Lopez-Lezcano 2018). We are experimenting with other methods to see if we can achieve better results (e.g., on-axis for AF and DFR for BF). The resulting filters are applied via the mcfx convolution plug-in by Kronlachner. Associated configuration files are provided. Small .wav files corresponding to these filters are also provided in this repo. Each page also has a binaural audio sample of the microphone array for reference.
 
-TODO: create and share Reaper sessions for each array.
+TODO: Create and share Reaper sessions for each array.
 
 ## 3D Printing
 
-The quality of the 3D printer will be of importance. SLS printers are far better quality but more expensive. FDM printers have gotten much better in the last 5 years and for many of these designs, these are satisfactory. Generally speaking, the smaller the array the better the 3D print required. For high spatial aliasing frequency we want a dense and small array, however, there is a trade-off with the accuracy of SH sampling at lower frequencies. Some of these arrays are intended to be used with camera systems which explains their geometry, size and overall design.
+The quality of the 3D printer will be of importance. SLS printers are far better quality but more expensive. FDM printers have gotten much better in the last 5 years and for many of these designs, these are satisfactory. Generally speaking, the smaller the array the better the 3D print required. For high spatial aliasing frequency we want a dense and small array, however, there is a trade-off with the accuracy of SH sampling at lower frequencies. Some of these arrays are intended to be used with camera systems which explains their geometry, size, and overall design.
 
 ## Other Resources
 
